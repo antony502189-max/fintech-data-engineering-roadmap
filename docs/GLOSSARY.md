@@ -2,6 +2,14 @@
 
 | Term | Meaning |
 |---|---|
+| Data warehouse (DWH) | A store of historical data for analysis and reporting |
+| ETL | Extract data, transform it under agreed rules and load the results into storage |
+| Mart | A dataset prepared for a particular reporting question or audience |
+| Capture | In this lab, a confirmed charge that increases the expected amount |
+| Refund | Money returned to the customer |
+| Fee | A charge for processing a payment |
+| Settlement statement | The processor's record of net amounts by payment and currency in this lab |
+| Quarantine | Rejected inputs kept separately with a reason |
 | Grain | What one row represents |
 | Fact | Measurable event or state |
 | Dimension | Context for describing and filtering facts |

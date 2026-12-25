@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added a beginner route from one purchase to a SQLite warehouse, with visual explanations of ETL, late events and reconciliation.
+- Added `python -m fintech_lab.investigate` with two snapshots, a rejected row, an alternate synthetic CSV statement and an optional offline alert preview.
+- Added a late-cash SQL starter, solution and three executable cases covering timing, signs and currencies.
+
 - Added a repeatable, in-memory quickstart showing replay safety and settlement exceptions.
 - Added a first-win walkthrough and placed the successful experiment before unfinished exercises in the README.
 - Added a measured community launch plan and channel-specific sharing drafts.

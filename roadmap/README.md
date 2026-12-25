@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/cover.svg" alt="Fintech Data Engineering Roadmap: from sources to explainable money" width="100%"></p>
+
 # Learning roadmap
 
 100 lessons in 10 modules. Start with the [entry guide](../docs/START_HERE.md).

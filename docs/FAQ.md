@@ -4,7 +4,7 @@
 
 **Why SQLite?** It makes financial invariants executable with one command. It does not measure production throughput, distributed consistency, or cloud IAM.
 
-**Where are SQL tasks?** E05–E08 execute SQL in memory. The additional journal task is `sql/exercises/05-ledger.sql`, with a reference in `sql/solutions/05-ledger.sql`. SQL lessons include further assignments.
+**Where are SQL tasks?** E05–E08 execute SQL in memory. Try [the late-cash task with automatic checks](../labs/INVESTIGATION.md#6-try-a-small-sql-task) or the [journal task](../sql/exercises/05-ledger.sql) and its [solution](../sql/solutions/05-ledger.sql). SQL lessons include further assignments.
 
 **What comes after the small exercises?** Use [C01–C08](../challenges/README.md): multi-stage ingestion, historical joins, payout reconciliation, schema migration, bitemporal reporting, real backup recovery, a runnable SQL bug hunt, and training-data assembly. C07 asks you to repair an incorrect query rather than fill in a blank function.
 

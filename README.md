@@ -1,19 +1,14 @@
-<p align="center"><img src="assets/cover.svg" alt="Fintech Data Engineering Roadmap: from sources to explainable money" width="100%"></p>
-
 # Fintech Data Engineering Roadmap
 
-**From your first SQL query to an explainable fintech warehouse: 100 lessons, 40 foundation exercises, 8 scenario labs, and runnable payment examples.**
+A shop takes a $100 payment. After a fee and a partial refund, the processor reports $77. **Does that add up?** Follow the payment into a data warehouse (DWH), a place to keep records for analysis. Then investigate another payment with a missing dollar.
 
-[Five-minute experiment](docs/FIRST_WIN.md) · [Start learning](docs/START_HERE.md) · [100-step roadmap](roadmap/README.md) · [Practice](practice/README.md) · [Scenario labs](challenges/README.md) · [Videos](resources/VIDEOS.md) · [Articles](resources/ARTICLES.md)
+[![Payment p1 in USD. A $100 capture minus a $3 fee and a $20 refund leaves $77, matching the processor statement.](assets/payment-trace.svg)](docs/FIRST_WIN.md)
 
-An open learning path for data engineering, DWH, and financial data. Learn what to study, why it matters, how to implement a principle, and how to detect mistakes. Core themes include exact amounts, change history, repeated delivery, late events, reconciliation, and recovery. A dedicated module covers AI assistants, RAG, Text-to-SQL, and ML features. All repository content is in English.
+[Start from zero](docs/START_HERE.md) · [Five-minute experiment](docs/FIRST_WIN.md) · [Late payment lab](labs/INVESTIGATION.md) · [100 lessons](roadmap/README.md) · [40 exercises](practice/README.md) · [8 scenario labs](challenges/README.md)
 
 ## Find a missing dollar in five minutes
 
-**A balanced journal can still disagree with the processor. Can you explain why?**
-
-Requires Git and Python 3.12+ with `sqlite3`. No package installation, paid cloud,
-or API key is needed.
+Use Python 3.12+ with SQLite. The examples run offline on synthetic data with no extra packages or accounts. **New to the terminal?** [Download a ZIP, check your setup or follow on paper](docs/START_HERE.md). If you have Git, run these commands one line at a time.
 
 ```bash
 git clone https://github.com/antony502189-max/fintech-data-engineering-roadmap.git
@@ -21,35 +16,41 @@ cd fintech-data-engineering-roadmap
 python -m fintech_lab.quickstart
 ```
 
-You will see six events inserted, zero inserted on replay, and six duplicates.
-The journal balances, but p3 is short by $1.00 and p9 has no internal payment.
-Every run starts fresh in memory and writes no files. On Windows, use `py -3`
-instead of `python` if needed.
+Run all Python commands from the folder containing `README.md`. If needed, use `python3` on macOS or Linux, or `py -3` on Windows.
 
-Follow the [first-win walkthrough](docs/FIRST_WIN.md) to explain the amounts and
-change one input. If it helps, star the repository to bookmark the learning path.
+| Look for | What it tells you |
+|---|---|
+| `6 events inserted`, then `0 inserted, 6 duplicates` | A second delivery adds no extra money. |
+| `p3`, USD, `2500` expected and `2400` external | The statement is short by 100 cents even though the journal balances. |
+| `p9`, USD, `n/a` expected and `500` external | The shop has no matching record. The difference is unknown. |
+
+The [walkthrough](docs/FIRST_WIN.md) shows how to classify all four payments. Every quickstart uses a fresh in-memory database.
+
+## Why did the January 1 total change?
+
+```bash
+python -m fintech_lab.investigate
+python -m fintech_lab.investigate --statement labs/processor_update.csv
+```
+
+The first run shows how a January 3 delivery changes January 1 from `9700` to `12200` USD cents. The second uses a revised synthetic statement. Which exception remains? [Try the investigation](labs/INVESTIGATION.md) for a timeline, questions with answers, a first SQLite query and a graded SQL task. An optional Telegram preview prints counts locally.
 
 ## Save the full demo and start practicing
 
-Requires Git and Python 3.12+ with `sqlite3`. The lab and all 40 exercises use the standard library. Run from the repository root in PowerShell, Bash, or macOS Terminal.
-
 ```bash
 python -m fintech_lab --out work/demo
-python -m unittest discover -s tests -v
-python practice/run.py init E01
-python practice/run.py grade E01
+python -m sqlite3 work/demo/warehouse.db "SELECT COUNT(*), COUNT(DISTINCT payment_id) FROM raw_events"
 ```
 
-The final command initially fails because the personal starter contains `TODO`. Implement `solve(data)` in `work/answers/E01.py`, then grade again. On Windows, use `py -3` instead of `python` if needed. No paid cloud or API key is required.
+The query returns `(6, 3)`. Six events describe three internal payments. The full demo saves `work/demo/warehouse.db` and `work/demo/report.json`. Look for these results on the first run.
 
-The first clean demo writes `work/demo/warehouse.db` and `report.json` with:
+- January 1 net cash of 12200 USD cents and 4900 EUR cents, followed by −2000 USD cents on January 2.
+- Two matches, a p3 difference of −100 USD cents and an unexpected external p9.
+- A p3 capture total of zero before the late event was known and 2500 USD cents after it arrived.
 
-- Six accepted events; replay inserts zero events and reports six duplicates.
-- January 1 net cash: USD 12200 and EUR 4900 minor units; January 2: USD −2000.
-- Two matches, a p3 discrepancy of −100 USD minor units, and an unexpected external p9.
-- A late p3 feature equal to zero before receipt and 2500 afterward.
+Reusing the same directory retains the database, so even the first load will find duplicates. Choose a new `--out` directory for a fresh run.
 
-Reusing the output directory retains the database, so even the first ingestion step then reports duplicates. Choose a new `--out` for a clean experiment. Reconciliation exceptions are intentional.
+Ready to write Python? Start with [E01](practice/E01.md). Run `python practice/run.py init E01`, implement `solve(data)` in `work/answers/E01.py`, then run `python practice/run.py grade E01`. An unfinished starter fails by design.
 
 ## What you will build
 
@@ -60,7 +61,7 @@ Reusing the output directory retains the database, so even the first ingestion s
 | [8 scenario labs](challenges/README.md) | Multi-batch rollback, temporal joins, payout allocation, schema migration, bitemporal reports, real backup recovery, a SQL bug hunt, and leakage-safe training data |
 | [Payments lab](labs/README.md) | SQLite, synthetic events, exact money, idempotency, journal checks, reconciliation, SCD2, and point-in-time features |
 | [Architecture](docs/ARCHITECTURE.md) | Data flow, transaction boundaries, and teaching-model limitations |
-| [Resources](resources/README.md) | YouTube, official documentation, and engineering articles from Stripe, Monzo, and Uber |
+| [Resources](resources/README.md) | [Videos](resources/VIDEOS.md), official documentation and [articles](resources/ARTICLES.md) from Stripe, Monzo and Uber |
 | [Capstone projects](projects/README.md) | Four project specifications and an acceptance rubric |
 | [AI workflow](docs/AI_WORKFLOW.md) | SQL verification, RAG permissions, injection, evaluation, and synthetic inputs |
 | [Operations](docs/INCIDENT_RUNBOOKS.md) | Investigation of missing, late, and incorrect monetary events |
