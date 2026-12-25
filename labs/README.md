@@ -1,5 +1,9 @@
 # Runnable payments lab
 
+Start with [the setup guide](../docs/START_HERE.md) if you are new to Python. In the [late payment investigation](INVESTIGATION.md), load two batches, compare cash totals and try a different CSV statement. You can run it in memory with `python -m fintech_lab.investigate`.
+
+## Save a database and report
+
 ```bash
 python -m fintech_lab --out work/lab-first-run
 python -m unittest discover -s tests -v

@@ -17,6 +17,19 @@ def run_demo():
         db.close()
 
 
+def print_reconciliation(rows):
+    """Display amounts without treating an absent side as zero."""
+    def amount(row, key):
+        value = row[key]
+        return "n/a" if value is None else str(value)
+
+    print("Payment  Currency  Expected  External  Delta  Status")
+    for row in rows:
+        print(f"{row['payment_id']:<8} {row['currency']:<9} "
+              f"{amount(row, 'expected_minor'):>8} {amount(row, 'actual_minor'):>9} "
+              f"{amount(row, 'delta_minor'):>6}  {row['status']}")
+
+
 def main():
     report = run_demo()
     print("PAYMENTS REPLAY: a five-minute fintech data experiment")
@@ -27,17 +40,14 @@ def main():
           f"{report['replay']['duplicates']} duplicates")
     print("Journal check: balanced for every event and currency")
     print()
-    print("Payment  Currency  Expected  External  Delta  Status")
-    for row in report["reconciliation"]:
-        def amount(key):
-            value = row[key]
-            return "n/a" if value is None else str(value)
-        print(f"{row['payment_id']:<8} {row['currency']:<9} "
-              f"{amount('expected_minor'):>8} {amount('actual_minor'):>9} "
-              f"{amount('delta_minor'):>6}  {row['status']}")
+    print_reconciliation(report["reconciliation"])
     print()
-    print("Explain it: p3 is short by 100 USD minor units ($1.00).")
-    print("p9 exists only in the external settlement; its delta is unknown.")
+    # Keep the original walkthrough text only while the data supports it.
+    for row in report["reconciliation"]:
+        if row["payment_id"] == "p3" and row["currency"] == "USD" and row["delta_minor"] == -100:
+            print("Explain it: p3 is short by 100 USD minor units ($1.00).")
+        if row["payment_id"] == "p9" and row["status"] == "unexpected_external":
+            print("p9 exists only in the external settlement; its delta is unknown.")
     print("A balanced journal does not prove that external settlement matches.")
     print("Next: docs/FIRST_WIN.md, then practice E05 or scenario C07.")
 
