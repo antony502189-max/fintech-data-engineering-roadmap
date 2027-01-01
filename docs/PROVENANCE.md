@@ -4,6 +4,8 @@ The first edition was created on October 12, 2026 for open learning about fintec
 
 Related projects informed structure: learning sequences, practical projects, resource organization, and quick starts. Their prose, images, and assignments were not copied. External resources are attributed and retain their own rights.
 
+The current [cover illustration](../assets/cover.webp) was generated with AI for this project. The payment amounts in the [browser lab](../labs/README.md) come from reproducible SQLite queries over the synthetic fixtures. See [verification](VALIDATION.md) for the commands.
+
 ## What the commit history means
 
 Initial history records small substantive construction steps: files, lesson sections, question/reading groups, and verified artifacts. No empty commits were used. At the maintainer's request, author and committer timestamps were rescheduled from January 1 through October 12, 2026, at three or four commits per day. This is an intentional metadata schedule, not evidence that development occurred on those dates or that GitHub created the repository in January. Historical snapshots preserve earlier versions, including the initial language; current materials and new commit messages are English.

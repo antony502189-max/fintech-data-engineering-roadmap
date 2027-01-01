@@ -2,6 +2,8 @@
 
 A shop saved its daily totals on January 2. On January 3 a payment arrived for January 1. Find out which total to revise, whether the statement agrees and what still needs investigation.
 
+For a visual walkthrough, try the [four-step offline lab](README.md#follow-a-payment-in-your-browser). The Python investigation below also sends an invalid control row to quarantine. It has no effect on the totals.
+
 Use the [setup guide](../docs/START_HERE.md#2-run-the-lab-on-your-computer) if this is your first run. Work from the repository root with Python 3.12+ and SQLite. You can also solve the first four questions on paper. All dates are in 2026 and all times are UTC.
 
 ## 1. Predict the total
@@ -158,4 +160,4 @@ Expect three `PASS` lines. This checks the provided solution. Run the command wi
 
 </details>
 
-**Finish the investigation.** Write two sentences stating which total changed, what evidence caused the change and which payment still needs review. Continue with [E05 on row counts](../practice/E05.md), [E26 on reconciliation](../practice/E26.md) or [C07 on misleading SQL](../challenges/C07.md).
+**Finish the investigation.** Write two sentences stating which total changed, what evidence caused the change and which payment still needs review. Rebuild the comparison in [SQL 07](../sql/README.md) or continue with [E05 on row counts](../practice/E05.md), [E26 on reconciliation](../practice/E26.md) or [C07 on misleading SQL](../challenges/C07.md).

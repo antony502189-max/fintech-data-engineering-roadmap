@@ -27,6 +27,20 @@
         "currency": "USD"
       },
       "expected": "invalid"
+    },
+    {
+      "input": {
+        "amount": "-0.007",
+        "currency": "KWD"
+      },
+      "expected": -7
+    },
+    {
+      "input": {
+        "amount": "1.00000000000000000000000000001",
+        "currency": "USD"
+      },
+      "expected": "invalid"
     }
   ],
   "E02": [
@@ -41,6 +55,12 @@
         "timestamp": "2026-01-02T01:00:00"
       },
       "expected": "invalid"
+    },
+    {
+      "input": {
+        "timestamp": "2026-12-31T23:59:59-05:00"
+      },
+      "expected": "2027-01-01"
     }
   ],
   "E03": [
@@ -78,6 +98,18 @@
         "event_time": "2026-01-01T12:00:00+00:00",
         "received_at": "2026-01-01T12:00:00+00:00",
         "extra": "new"
+      },
+      "expected": "rejected"
+    },
+    {
+      "input": {
+        "event_id": "e",
+        "payment_id": "p",
+        "kind": "captured",
+        "amount_minor": 100,
+        "currency": "USD",
+        "event_time": "2026-01-01T12:00:00+00:00",
+        "received_at": "2026-01-01T14:59:59+03:00"
       },
       "expected": "rejected"
     }
@@ -474,6 +506,27 @@
         "versions": []
       },
       "expected": null
+    },
+    {
+      "input": {
+        "customer": "c",
+        "at": "2026-01-02",
+        "versions": [
+          {
+            "customer": "c",
+            "from": "2026-01-01",
+            "to": "2026-01-02",
+            "tier": "basic"
+          },
+          {
+            "customer": "x",
+            "from": "2026-01-02",
+            "to": null,
+            "tier": "premium"
+          }
+        ]
+      },
+      "expected": null
     }
   ],
   "E10": [
@@ -716,6 +769,20 @@
       "input": {
         "version": 1,
         "amount": true
+      },
+      "expected": "invalid"
+    },
+    {
+      "input": {
+        "version": true,
+        "amount": 123
+      },
+      "expected": "invalid"
+    },
+    {
+      "input": {
+        "version": 2.0,
+        "amount": "1.23"
       },
       "expected": "invalid"
     }
@@ -1010,6 +1077,31 @@
       "expected": [
         "a:USD"
       ]
+    },
+    {
+      "input": {
+        "expected_events": [
+          [
+            "a",
+            "USD"
+          ]
+        ],
+        "postings": [
+          {
+            "event": "a",
+            "currency": "EUR",
+            "amount": 100
+          },
+          {
+            "event": "a",
+            "currency": "EUR",
+            "amount": -100
+          }
+        ]
+      },
+      "expected": [
+        "a:USD"
+      ]
     }
   ],
   "E26": [
@@ -1041,6 +1133,36 @@
       },
       "expected": {
         "p:USD": "matched"
+      }
+    },
+    {
+      "input": {
+        "expected": {
+          "p:USD": 0
+        },
+        "actual": {
+          "p:EUR": 0
+        }
+      },
+      "expected": {
+        "p:USD": "missing_external",
+        "p:EUR": "unexpected_external"
+      }
+    },
+    {
+      "input": {
+        "expected": {
+          "r:USD": -200,
+          "r:EUR": 150
+        },
+        "actual": {
+          "r:USD": -150,
+          "r:EUR": 100
+        }
+      },
+      "expected": {
+        "r:USD": "amount_mismatch",
+        "r:EUR": "amount_mismatch"
       }
     }
   ],

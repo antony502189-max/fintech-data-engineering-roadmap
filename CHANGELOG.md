@@ -2,10 +2,16 @@
 
 ## Unreleased
 
+- Added a four-step offline investigation with event details, answer feedback and CSV exports. The snapshots come from the SQLite lab.
+- Reworked the front page and roadmap with a new cover, shorter setup instructions and links for different learning goals.
+- Added local progress for exercises and scenarios. Grading now catches nested JSON type changes, reports load errors and checks 100 foundation cases.
+- Added a payment reconciliation query, personal journal grading and checks for wrong currencies, missing records and offsetting discrepancies.
+- Added a separate source-to-posting check for incorrect accounts, signs and amounts. Quarantine timestamps that overflow during conversion to UTC.
+- Check curriculum titles, local section links and all 48 worked JSON examples against their fixtures.
+
 - Added a beginner route from one purchase to a SQLite warehouse, with visual explanations of ETL, late events and reconciliation.
 - Added `python -m fintech_lab.investigate` with two snapshots, a rejected row, an alternate synthetic CSV statement and an optional offline alert preview.
 - Added a late-cash SQL starter, solution and three executable cases covering timing, signs and currencies.
-
 - Added a repeatable, in-memory quickstart showing replay safety and settlement exceptions.
 - Added a first-win walkthrough and placed the successful experiment before unfinished exercises in the README.
 - Added a measured community launch plan and channel-specific sharing drafts.

@@ -1,7 +1,7 @@
 """A repeatable first success: replay payments and explain settlement exceptions."""
 from .reconcile import reconcile
 from .synthetic import payments, settlement
-from .warehouse import assert_balanced, connect, ingest
+from .warehouse import assert_journal, connect, ingest
 
 
 def run_demo():
@@ -10,7 +10,7 @@ def run_demo():
     try:
         first = ingest(db, payments())
         replay = ingest(db, payments())
-        assert_balanced(db)
+        assert_journal(db)
         rows = reconcile(db, settlement())
         return {"first": first, "replay": replay, "reconciliation": rows}
     finally:

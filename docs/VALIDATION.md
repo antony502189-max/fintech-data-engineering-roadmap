@@ -1,32 +1,46 @@
-# Verification evidence
+# How to verify the roadmap
 
-Baseline local environment: Windows, CPython 3.14.3, standard library, October 12, 2026. Learning code does not need network access.
+Run these commands from the repository root in a Git checkout with Python 3.12+ and SQLite. No third-party Python packages are needed. Check [GitHub Actions](https://github.com/antony502189-max/fintech-data-engineering-roadmap/actions/workflows/ci.yml) for the result on a particular commit. The matrix runs on Ubuntu and Windows with Python 3.12 and 3.14.
 
-| Check | Baseline result |
+| Command | What it checks |
 |---|---|
-| `python -m unittest discover -s tests -v` | 44 tests passed |
-| `python practice/run.py verify` | Forty references and ninety cases passed |
-| `python scripts/check_sql.py` | Valid, imbalanced, and wholly missing journals verified |
-| `python scripts/check_docs.py` | One hundred lessons, local paths, and solution pairs checked |
-| `python -m fintech_lab --out work/verified-demo` | Expected totals, safe replay, and intentional reconciliation exceptions |
-| Initial construction history | 1089 commits before its validation report; zero unchanged-tree commits |
+| `python -m unittest discover -s tests -v` | Ingestion, journal, settlement, history, features, command-line tools, browser fixtures and grading regressions |
+| `python practice/run.py verify` | 40 supplied exercise solutions against 100 public cases |
+| `python challenges/run.py verify` | 8 supplied scenario solutions against 28 cases |
+| `python scripts/check_sql.py` | 5 journal, 3 late-cash and 5 reconciliation results |
+| `python scripts/check_docs.py` | Local Markdown links and simple section anchors, 100 lesson titles and paths, 48 guide examples and SQL file pairs |
+| `python scripts/check_english.py` | Cyrillic characters in tracked and unignored text files |
+| `python -m fintech_lab --out work/ci-demo` | End-to-end ingestion, replay, journal checks and report generation |
 
-Version 1.1.0 additionally runs `python scripts/check_english.py` across tracked and unignored text. It rejects Cyrillic characters; manual review supplies the English translation itself. Identifiers, fixtures, expected outputs, and executable reference behavior are preserved.
+The verification commands run the supplied solutions. Use [grade](../practice/README.md#keep-track-of-your-work) or the [personal SQL commands](../sql/README.md) for your work. The intentionally incomplete starters should fail. The progress files are a local convenience and contain no proof of authorship.
 
-Version 1.2.0 adds `python challenges/run.py verify`: eight references and 28 independently authored scenario cases. The unit suite now has 48 tests, including a real backup reference, retained source evidence after schema rejection, and negative checks for unfinished workflows and runnable defective SQL. These scenarios verify the supplied learning contracts, not every possible input or a distributed production system.
+## Reproduce the investigation
 
-## Beginner investigation
+```bash
+python -m fintech_lab.quickstart
+python -m fintech_lab.investigate
+python -m fintech_lab.investigate --statement labs/processor_update.csv
+```
 
-Run `python -m unittest discover -s tests -p test_investigate.py -v` to exercise the two documented commands, changed and unchanged daily totals, quarantine, replay, invalid statements and the offline alert preview. The [investigation](../labs/INVESTIGATION.md) gives the arithmetic behind these expectations.
+1. Replaying all six events should insert zero rows. The p3 difference is −100 USD cents and the shop record for p9 is missing.
+2. The late event changes the January 1 USD total from 9700 to 12200 cents. The invalid control row is quarantined. No EUR total changes.
+3. The revised statement matches p3. Only p9 remains open. See [the full calculation](../labs/INVESTIGATION.md).
 
-`python scripts/check_sql.py` checks both the journal query and the late-cash solution. The latter covers a late capture, an empty result and exact cutoff boundaries with multiple dates, signs and currencies. The [starter](../sql/exercises/06-late-cash.sql) is intentionally incomplete.
+## Check the offline lab
 
-## Meaningful checks
+[The HTML file](../labs/replay.html) embeds four SQLite snapshots. The [fixture tests](../tests/test_browser_lab.py) rebuild them, compare the first two with the command-line investigation and check the replay and correction. The browser does no database work. After changing synthetic data, run `python scripts/sync_replay.py`, review the data diff and recheck each question and hint.
 
-Money tests reject floats, nonfinite values, excess precision, long near-cent values, and extreme exponents. Ingestion tests cover duplicates, collisions, rollback, schema errors, naive timestamps, and equivalent offsets. Financial checks cover imbalance, missing journals, currencies, and reconciliation classifications. History tests cover boundaries and late changes. Feature tests constrain receipt-time knowledge. CLI tests reject unfinished starters and booleans pretending to be integer answers.
+Where `google-chrome` or `google-chrome-stable` is on the executable path, the unit suite also opens a temporary copy in headless Chrome with two requested window sizes. It checks the table, units, hints, correct answers, completion and reset. The test reports a skip when Chrome is unavailable. To check downloads manually, export each step and compare p3. Its expected amount is initially blank, then 2500. Its difference is blank, −100, −100 and 0, in that order. The p9 difference stays blank.
 
-## Remote evidence and untested properties
+## What errors can pass a check?
 
-[GitHub Actions](https://github.com/antony502189-max/fintech-data-engineering-roadmap/actions) reports actual Windows/Ubuntu and Python 3.12/3.14 matrix results. The initial publication passed all four combinations; subsequent versions have their own runs.
+| Defect | Evidence |
+|---|---|
+| Both postings use the wrong currency | A zero sum alone misses it. [SQL 05](../sql/exercises/05-ledger.sql) and `assert_balanced` compare with the source currency. |
+| Both signed amounts double | The journal still balances. [The source check](../fintech_lab/warehouse.py) in `assert_journal` detects it. |
+| Two differences cancel | A grand total can agree. [SQL 07](../sql/exercises/07-reconcile.sql) compares each payment and currency independently. |
+| A helper imported by a personal answer changes | The saved answer and fixture fingerprints can stay current. Run `grade` again. |
 
-Real Kafka, CDC, Spark, cloud, and LLM integrations, production load, regulatory scope, and financial close are outside the verified baseline. [Stack extensions](../labs/STACK_EXTENSIONS.md) define further work. YouTube playback has not been checked; links are attributed to course pages and authors.
+## Boundaries
+
+These checks use synthetic data and trusted local code. They do not measure performance at scale, regulatory compliance, bank settlement, live cloud services, Kafka, Spark or LLM behavior. See [stack extensions](../labs/STACK_EXTENSIONS.md). The documentation checks do not fetch external links, verify video playback or assess the quality of translations. [Earlier releases](../CHANGELOG.md) had different checks.

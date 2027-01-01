@@ -21,7 +21,21 @@ The simplified capture increases processor_receivable and decreases merchant_pay
 
 ## Practical assignment
 
-Create an imbalance, then a balanced incorrect amount. Compare the checks that detect them.
+Complete [SQL 05](../../sql/README.md). Then save this example as `check_pair.py` in the repository root and run `python check_pair.py`. It uses a fresh in-memory database.
+
+```python
+from contextlib import closing
+from fintech_lab.synthetic import payments
+from fintech_lab.warehouse import assert_balanced, assert_journal, connect, ingest
+
+with closing(connect()) as db:
+    ingest(db, payments())
+    db.execute("UPDATE ledger_entries SET signed_minor = 2 * signed_minor WHERE event_id = 'e1'")
+    assert_balanced(db)
+    assert_journal(db)
+```
+
+Repeat with `SET currency = 'EUR'` in place of `SET signed_minor = 2 * signed_minor`. Which check fails first?
 
 ## Common mistake and its consequences
 
@@ -29,7 +43,7 @@ Calling sum=0 proof of financial accuracy overlooks balanced errors.
 
 ## Verify the result
 
-Balance tests detect imbalance; reconciliation detects an incorrect amount that conservation missed.
+Doubling both amounts preserves a zero sum. `assert_journal` raises `Posting differs from event e1 (USD)`. Changing both currencies fails `assert_balanced` itself. The [external reconciliation](../../fintech_lab/reconcile.py) reads source events, so neither edit to the journal affects its output.
 
 ## Self-check question
 

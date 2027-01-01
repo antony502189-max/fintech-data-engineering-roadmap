@@ -1,8 +1,8 @@
-<p align="center"><img src="../assets/cover.svg" alt="Fintech Data Engineering Roadmap: from sources to explainable money" width="100%"></p>
+[![Fintech Data Engineering Roadmap](../assets/cover.webp)](../README.md)
 
 # Learning roadmap
 
-100 lessons in 10 modules. Start with the [entry guide](../docs/START_HERE.md).
+100 lessons in 10 modules. Start with [one payment](../docs/START_HERE.md), try the [offline lab](../labs/README.md) or [choose a learning path](../docs/LEARNING_PATHS.md). Each module has [four exercises](../practice/README.md).
 
 ## Engineering foundations
 

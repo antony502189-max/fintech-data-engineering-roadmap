@@ -60,7 +60,7 @@ Identical business payloads under one event ID are duplicates despite changed de
 
 Capture produces `+processor_receivable` and `-merchant_payable`; refund reverses these signs. Fees produce `-processor_receivable` and `+processing_expense`. This signed teaching model does not define a real business's chart of accounts.
 
-`assert_balanced` checks zero sums and two postings per event/currency, plus raw events lacking a journal. Independent reconciliation compares payment/currency net against external fixtures. Balanced wrong amounts can pass conservation but fail reconciliation.
+`assert_balanced` requires two postings per source event in its own currency and a zero sum. `assert_journal` adds checks for account names, signs and amounts against the source. It relies on the `(event_id, account)` primary key. [Reconciliation](../fintech_lab/reconcile.py) compares net amounts from `raw_events` with the external statement by payment and currency. A defect confined to `ledger_entries` can leave that comparison unchanged. Try [lesson 062](../roadmap/07-fintech/062-double-entry.md) to isolate these checks.
 
 ## Time and history
 

@@ -21,11 +21,11 @@ p3 expects 2500 but receives 2400 externally; p9 exists only externally.
 
 ## Practical assignment
 
-Run reconciliation, correct p3 in a personal external fixture, and explain why p9 still remains an exception.
+Compare the original and revised statements in the [offline lab](../../labs/README.md). Then implement [SQL 07](../../sql/README.md). Calculate actual minus expected in minor units. Explain why p3 changes from a difference of −100 USD cents to zero while p9 still has an unknown difference.
 
 ## Common mistake and its consequences
 
-Matching only by amount combines separate equal-value payments.
+Matching only by amount combines separate equal-value payments. Replacing missing amounts with zero can make an absent payment look like a fully refunded one. A total-only comparison can also hide two differences of +10 and −10 cents.
 
 ## Verify the result
 

@@ -10,7 +10,7 @@ A **transaction** here is a purchase. An **event** is one thing that happened to
 
 Three events share the payment ID `p1`. Each has its own event ID. A **data warehouse** (DWH) stores this history so we can ask questions about it. One table might have a row for each event. Another might have one row per day and currency. What one row represents is called its **grain**.
 
-Try the [first experiment](FIRST_WIN.md) to find a payment that disagrees with the statement. You can read its results in the guide without installing anything.
+**Try it without Python.** Open [replay.html](../labs/replay.html) on GitHub and select **Download raw file**. Open the saved file in your browser. Step through the four questions or use the [written example](FIRST_WIN.md) to find a payment that disagrees with the statement.
 
 ## 2. Run the lab on your computer
 

@@ -1,14 +1,16 @@
-# Fintech Data Engineering Roadmap
+# ![Fintech Data Engineering Roadmap](assets/cover.webp)
 
-A shop takes a $100 payment. After a fee and a partial refund, the processor reports $77. **Does that add up?** Follow the payment into a data warehouse (DWH), a place to keep records for analysis. Then investigate another payment with a missing dollar.
+**Learn data engineering by following a payment from checkout to settlement.** Build a small warehouse with Python and SQLite, catch duplicate events, and explain why a balanced journal can still be a dollar short.
 
-[![Payment p1 in USD. A $100 capture minus a $3 fee and a $20 refund leaves $77, matching the processor statement.](assets/payment-trace.svg)](docs/FIRST_WIN.md)
+[![Validate curriculum and lab](https://github.com/antony502189-max/fintech-data-engineering-roadmap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/antony502189-max/fintech-data-engineering-roadmap/actions/workflows/ci.yml) &nbsp; [100 lessons](roadmap/README.md) · [40 exercises](practice/README.md) · [8 scenario labs](challenges/README.md) · [4 capstones](projects/README.md) · [MIT](LICENSE)
 
-[Start from zero](docs/START_HERE.md) · [Five-minute experiment](docs/FIRST_WIN.md) · [Late payment lab](labs/INVESTIGATION.md) · [100 lessons](roadmap/README.md) · [40 exercises](practice/README.md) · [8 scenario labs](challenges/README.md)
+## Find the missing dollar
 
-## Find a missing dollar in five minutes
+A shop records a payment on January 1. Its data reaches the warehouse on January 3. **Which day's report changes?** Follow the late payment, replay the batch and compare two versions of the processor's statement.
 
-Use Python 3.12+ with SQLite. The examples run offline on synthetic data with no extra packages or accounts. **New to the terminal?** [Download a ZIP, check your setup or follow on paper](docs/START_HERE.md). If you have Git, run these commands one line at a time.
+**Try it in your browser.** Open [replay.html](labs/replay.html) on GitHub, click **Download raw file** and open the saved file in your browser. Answer four questions, inspect the events and export your evidence as CSV. Everything runs offline with synthetic data. You can also [work through the investigation on paper](labs/INVESTIGATION.md).
+
+**Prefer Python?** Use Python 3.12+ with SQLite. The core lab needs no extra packages, cloud account or API key. [Start from zero](docs/START_HERE.md) or [download the ZIP](https://github.com/antony502189-max/fintech-data-engineering-roadmap/archive/refs/heads/main.zip) if you don't use Git.
 
 ```bash
 git clone https://github.com/antony502189-max/fintech-data-engineering-roadmap.git
@@ -16,72 +18,45 @@ cd fintech-data-engineering-roadmap
 python -m fintech_lab.quickstart
 ```
 
-Run all Python commands from the folder containing `README.md`. If needed, use `python3` on macOS or Linux, or `py -3` on Windows.
+Each quickstart uses a fresh database. Look for six inserts followed by six duplicates on replay. Then compare these rows in the [settlement report](docs/FIRST_WIN.md).
 
-| Look for | What it tells you |
-|---|---|
-| `6 events inserted`, then `0 inserted, 6 duplicates` | A second delivery adds no extra money. |
-| `p3`, USD, `2500` expected and `2400` external | The statement is short by 100 cents even though the journal balances. |
-| `p9`, USD, `n/a` expected and `500` external | The shop has no matching record. The difference is unknown. |
+| Payment | Shop | Processor | What can you conclude? |
+|---|---:|---:|---|
+| p1 | $77 | $77 | A capture of 100 USD less a 3 USD fee and a 20 USD refund agrees with the statement. |
+| p3 | $25 | $24 | The processor reports one dollar less than expected. |
+| p9 | Unknown | $5 | The shop has no matching record. The difference is unknown. |
 
-The [walkthrough](docs/FIRST_WIN.md) shows how to classify all four payments. Every quickstart uses a fresh in-memory database.
+## Choose your next step
 
-## Why did the January 1 total change?
+| Goal | Start with | What you will produce |
+|---|---|---|
+| Understand the basics | [First payment](docs/START_HERE.md) → [Learning paths](docs/LEARNING_PATHS.md) | A trace from three events to one payment and two daily reports |
+| Practice SQL | [Three SQLite exercises](sql/README.md) → [Debug a misleading join](challenges/C07.md) | Queries that expose missing rows, late cash and monetary errors |
+| Build a pipeline | [Payments lab](labs/README.md) → [Replay and rollback](challenges/C01.md) | A local SQLite warehouse, a JSON report and evidence of safe retries |
+| Practice recovery | [Incident runbooks](docs/INCIDENT_RUNBOOKS.md) → [Restore a backup](challenges/C06.md) | A recovery trace that shows when a checkpoint may advance |
+| Design a portfolio project | [Architecture](docs/ARCHITECTURE.md) → [Capstone briefs](projects/README.md) | A working design, acceptance checks and an explanation of its limits |
 
-```bash
-python -m fintech_lab.investigate
-python -m fintech_lab.investigate --statement labs/processor_update.csv
-```
+The [full curriculum](roadmap/README.md) covers ten modules from Python, SQL and data modeling through CDC, orchestration, reliability, security and AI. Use the [glossary](docs/GLOSSARY.md), [data dictionary](docs/DATA_DICTIONARY.md) and [reading and video list](resources/README.md) alongside the lessons.
 
-The first run shows how a January 3 delivery changes January 1 from `9700` to `12200` USD cents. The second uses a revised synthetic statement. Which exception remains? [Try the investigation](labs/INVESTIGATION.md) for a timeline, questions with answers, a first SQLite query and a graded SQL task. An optional Telegram preview prints counts locally.
+## Save a warehouse and practice locally
 
-## Save the full demo and start practicing
+From the repository root, save the demo and check how many events belong to distinct payments.
 
 ```bash
 python -m fintech_lab --out work/demo
 python -m sqlite3 work/demo/warehouse.db "SELECT COUNT(*), COUNT(DISTINCT payment_id) FROM raw_events"
 ```
 
-The query returns `(6, 3)`. Six events describe three internal payments. The full demo saves `work/demo/warehouse.db` and `work/demo/report.json`. Look for these results on the first run.
+Expect `(6, 3)`. Open `work/demo/report.json` to inspect totals. A second run keeps the same database. Use a new output directory for a fresh start.
 
-- January 1 net cash of 12200 USD cents and 4900 EUR cents, followed by −2000 USD cents on January 2.
-- Two matches, a p3 difference of −100 USD cents and an unexpected external p9.
-- A p3 capture total of zero before the late event was known and 2500 USD cents after it arrived.
+To solve [E01](practice/E01.md), run `python practice/run.py init E01` and edit `work/answers/E01.py`. Then run the commands below. The untouched starter fails by design.
 
-Reusing the same directory retains the database, so even the first load will find duplicates. Choose a new `--out` directory for a fresh run.
+```bash
+python practice/run.py grade E01
+python practice/run.py status
+```
 
-Ready to write Python? Start with [E01](practice/E01.md). Run `python practice/run.py init E01`, implement `solve(data)` in `work/answers/E01.py`, then run `python practice/run.py grade E01`. An unfinished starter fails by design.
-
-## What you will build
-
-| Section | Outcome |
-|---|---|
-| [100 lessons](roadmap/README.md) | Concepts, fintech examples, implementation steps, tasks, failure modes, acceptance checks, and primary sources |
-| [40 exercises](practice/README.md) | Forty starters, forty references, ninety verification cases, and a grading CLI |
-| [8 scenario labs](challenges/README.md) | Multi-batch rollback, temporal joins, payout allocation, schema migration, bitemporal reports, real backup recovery, a SQL bug hunt, and leakage-safe training data |
-| [Payments lab](labs/README.md) | SQLite, synthetic events, exact money, idempotency, journal checks, reconciliation, SCD2, and point-in-time features |
-| [Architecture](docs/ARCHITECTURE.md) | Data flow, transaction boundaries, and teaching-model limitations |
-| [Resources](resources/README.md) | [Videos](resources/VIDEOS.md), official documentation and [articles](resources/ARTICLES.md) from Stripe, Monzo and Uber |
-| [Capstone projects](projects/README.md) | Four project specifications and an acceptance rubric |
-| [AI workflow](docs/AI_WORKFLOW.md) | SQL verification, RAG permissions, injection, evaluation, and synthetic inputs |
-| [Operations](docs/INCIDENT_RUNBOOKS.md) | Investigation of missing, late, and incorrect monetary events |
-
-## Learning sequence
-
-| Module | Focus | Practice |
-|---|---|---|
-| 01. Foundations | Python, Git, tests, APIs, containers, time, and money | E01–E04 |
-| 02. SQL | Grain, joins, NULL, windows, transactions, indexes, incremental models | E05–E08 |
-| 03. Modeling | Layers, facts, dimensions, SCD2, bitemporal history, Vault, metrics | E09–E12 |
-| 04. Ingestion | Batch, webhooks, CDC, schema evolution, outbox, replay | E13–E16 |
-| 05. Storage | Parquet, partitions, Iceberg, warehouses, Spark, Kafka, event time | E17–E20 |
-| 06. Transformation | dbt, DAGs, retries, backfill, publication, CI, migrations | E21–E24 |
-| 07. Fintech | Lifecycle, ledger, reconciliation, refunds, FX, credit, fraud | E25–E28 |
-| 08. Reliability | Quality, latency, observation, incidents, backups, drills | E29–E32 |
-| 09. Platform | IAM, personal data, secrets, encryption, retention, IaC, FinOps | E33–E36 |
-| 10. AI and growth | Assistants, RAG, injection, evals, features, portfolio | E37–E40 |
-
-Choose a [learning path](docs/LEARNING_PATHS.md) for beginners, analysts, backend engineers, or experienced data engineers. A first pass may take 200–400 hours; deeper tool integrations and capstones take additional time. Progress is measured by verifiable artifacts, not video hours.
+Your answers and progress stay in `work/`. The [scenario labs](challenges/README.md) use the same commands with `challenges/run.py`.
 
 ## Verify the repository
 
@@ -89,25 +64,21 @@ Choose a [learning path](docs/LEARNING_PATHS.md) for beginners, analysts, backen
 python -m unittest discover -s tests -v
 python practice/run.py verify
 python challenges/run.py verify
-python scripts/check_docs.py
 python scripts/check_sql.py
+python scripts/check_docs.py
 python scripts/check_english.py
 ```
 
-CI checks Windows and Ubuntu with Python 3.12 and 3.14. `verify` validates references; `grade` checks your solution. Starters intentionally fail before implementation. See [verification evidence](docs/VALIDATION.md) and [GitHub Actions](https://github.com/antony502189-max/fintech-data-engineering-roadmap/actions).
+The two `verify` commands test the supplied references across 100 exercise cases and 28 scenario cases. The SQL checker adds 13 query checks. See [what the tests cover](docs/VALIDATION.md) and [runs on Windows and Ubuntu](https://github.com/antony502189-max/fintech-data-engineering-roadmap/actions).
 
-## After the foundation exercises
+## Contribute
 
-Work through the [eight scenario labs](challenges/README.md) before your capstone. They include 28 independently specified cases and observable multi-stage results. C07 begins with runnable incorrect SQL: find the monetary bug and repair it. Other starters require an implementation. Initialize with `python challenges/run.py init C01` and test with `python challenges/run.py grade C01`.
+[Report a confusing step](https://github.com/antony502189-max/fintech-data-engineering-roadmap/issues/new?template=learning.yml) · [Ask a question](https://github.com/antony502189-max/fintech-data-engineering-roadmap/discussions) · [Contributing guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+Maintained by [@antony502189-max](https://github.com/antony502189-max). A small example that breaks a query or a clearer explanation of one lesson makes a useful first contribution. Please use synthetic inputs only.
 
 ## Scope and provenance
 
-All payment data is synthetic. The lab uses simplified signed accounting and does not implement real bank settlement, production Kafka, cloud IAM, or regulatory certification. Platform and AI exercises simulate principles locally; [stack extensions](labs/STACK_EXTENSIONS.md) describe further integration work. Retention examples do not establish legal requirements.
+This is a teaching model with simplified accounting. See [stack extensions](labs/STACK_EXTENSIONS.md) for integrations beyond the local lab. The examples provide no production or regulatory assurance.
 
-The first edition was authored with AI assistance, with executable examples checked and external resources attributed. [Provenance](docs/PROVENANCE.md) explains the substantive construction steps and maintainer-requested January–October 2026 commit schedule. Scheduled timestamps do not establish when the work actually occurred.
-
-## Help improve the project
-
-Star the repository if it helps you learn or teach. Useful contributions include reproducible bugs, additional edge cases, clearer explanations, and updated sources. Read [CONTRIBUTING](CONTRIBUTING.md). For sharing, use the [post and demo guide](community/SHARING.md).
-
-MIT license. External materials retain their own licenses. [Research and related projects](resources/RESEARCH_NOTES.md).
+The first edition used AI assistance. [Provenance](docs/PROVENANCE.md) explains the initial commit schedule and why those timestamps do not establish development dates. The [MIT license](LICENSE) covers this project. External resources retain their own licenses.

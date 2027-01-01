@@ -58,4 +58,4 @@ GROUP BY event_id, currency
 HAVING SUM(signed_minor) <> 0 OR COUNT(*) <> 2;
 ```
 
-Entirely missing journals do not appear in this query. Add a raw-to-postings anti-join. Implement both conditions in the [ledger exercise](../sql/exercises/05-ledger.sql).
+This query misses events with no postings and pairs booked in the wrong currency. Start from the source events and left join by event ID. Count actual postings, count those in the source currency and check the sum. Try [SQL 05](../sql/README.md) to test all three conditions. Then use [SQL 07](../sql/exercises/07-reconcile.sql) to compare payment totals with a separate statement.

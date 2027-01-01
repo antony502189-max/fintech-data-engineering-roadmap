@@ -11,7 +11,7 @@ from .money import EXPONENTS
 from .quickstart import print_reconciliation
 from .reconcile import reconcile
 from .synthetic import event, payments, settlement
-from .warehouse import assert_balanced, connect, daily, ingest
+from .warehouse import assert_journal, connect, daily, ingest
 
 CUTOFF = "2026-01-03T00:00:00Z"
 
@@ -37,7 +37,7 @@ def read_statement(path):
 
 def snapshot(db, statement):
     """Save query results now. The daily view will change on the next load."""
-    assert_balanced(db)
+    assert_journal(db)
     return {"daily": daily(db), "reconciliation": reconcile(db, statement)}
 
 
