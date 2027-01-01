@@ -1,6 +1,7 @@
--- SQLite. Run after ingesting fintech_lab.synthetic.payments().
--- Task: return event_id,currency for broken journal groups AND raw events
--- with no journal. Sorted by event_id,currency. Correct fixture returns [].
--- A journal group is broken when count!=2 or sum(signed_minor)!=0.
--- Replace this deliberate placeholder in your personal copy:
+-- SQLite. Read raw_events and ledger_entries.
+-- Return the source event_id and source currency once for each broken journal.
+-- Each event needs exactly two postings, both in the source currency,
+-- with a signed_minor sum of zero. Catch wholly missing pairs too.
+-- Sort by event_id, currency. The intact fixture returns no rows.
+-- Replace the placeholder in your personal copy with one SELECT statement.
 SELECT 'TODO' AS event_id, 'TODO' AS currency;

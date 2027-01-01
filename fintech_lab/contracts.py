@@ -14,7 +14,10 @@ def parse_time(value: str) -> datetime:
         raise ValueError("Invalid timestamp") from exc
     if stamp.tzinfo is None:
         raise ValueError("Timestamp requires an offset")
-    return stamp.astimezone(timezone.utc)
+    try:
+        return stamp.astimezone(timezone.utc)
+    except OverflowError as exc:
+        raise ValueError("UTC timestamp outside the supported date range") from exc
 
 def validate(event: dict) -> dict:
     if not isinstance(event, dict) or set(event) != FIELDS:

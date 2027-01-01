@@ -1,5 +1,18 @@
 # Runnable payments lab
 
+## Follow a payment in your browser
+
+Open [replay.html](replay.html) on GitHub and choose **Download raw file**. Open the saved file in a browser with JavaScript enabled. If you already downloaded the repository, open `labs/replay.html` directly. The page has everything it needs to run offline.
+
+1. Decide what you know about p3 before the late event arrives.
+2. Inspect the new capture and compare p3 with the statement.
+3. Replay the six events and check how many postings were added.
+4. Switch to the revised statement. Identify the payment that still needs a source record.
+
+Change the display between money and cents. Export a CSV at any step to compare snapshots. CSV amounts are integers in minor units. An empty amount means the record is missing. The page uses snapshots from SQLite and resets when you reload it. The [SQL exercises](../sql/README.md) let you rebuild the checks.
+
+## Reproduce the result in Python
+
 Start with [the setup guide](../docs/START_HERE.md) if you are new to Python. In the [late payment investigation](INVESTIGATION.md), load two batches, compare cash totals and try a different CSV statement. You can run it in memory with `python -m fintech_lab.investigate`.
 
 ## Save a database and report

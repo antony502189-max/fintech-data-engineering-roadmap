@@ -5,12 +5,16 @@ Finish the foundation exercises, then practice multi-stage state and failure rec
 ```bash
 python challenges/run.py list
 python challenges/run.py init C01
+# Implement solve(data) in work/challenges/C01.py.
 python challenges/run.py grade C01
+python challenges/run.py status
 python challenges/run.py reference C01
 python challenges/run.py verify
 ```
 
 `grade` tests your personal implementation. `reference` and `verify` test provided solutions. C07 is a bug hunt with executable incorrect SQL; other starters intentionally fail until implemented.
+
+The eight labs have 28 public scenario cases. `status` reads the local results in `work/challenges/` and suggests a next step. A change to your answer or the lab cases flags the answer for grading again. Regrade after changing an imported helper. See [how progress is recorded](../practice/README.md#keep-track-of-your-work).
 
 | Lab | Skill |
 |---|---|

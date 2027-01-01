@@ -4,12 +4,22 @@ Four exercises per module. All run locally without network access, API keys, or 
 
 ```bash
 python practice/run.py init E01
+# Edit work/answers/E01.py and implement solve(data) before grading.
 python practice/run.py grade E01
+python practice/run.py status
 python practice/run.py reference E01
 python practice/run.py verify
 ```
 
 `grade` checks your answer, `reference` runs the reference, and `verify` validates all references. Passing `verify` does not mean you have solved the exercises.
+
+## Keep track of your work
+
+Use `python practice/run.py list` to see exercise names and case counts. The 40 exercises have 100 public cases in total. `status` shows how many answers passed, need grading or have yet to be started. It suggests one command to continue. Try the [SQL investigations](../sql/README.md) for standalone queries.
+
+A successful `grade` saves a fingerprint of your answer and the exercise cases in `work/answers/`. Editing either makes that answer due for grading again. `status` never runs your code. Changes in imported helpers require a fresh `grade` even when the status looks current. Only grade code you trust.
+
+You can also run `python practice/run.py grade E01 --submission path/to/answer.py` to test another file. This leaves your saved progress alone, as do `reference` and `verify`.
 
 ## Engineering foundations
 

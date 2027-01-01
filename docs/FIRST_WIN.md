@@ -7,6 +7,8 @@ double counting, and find two settlement exceptions. No package installation,
 cloud account, API key, or SQL knowledge is needed. Requires Python 3.12+ with
 `sqlite3`. Start with [setup and the ZIP option](START_HERE.md#2-run-the-lab-on-your-computer) if you do not have Git.
 
+For a visual version, [open the offline lab](../labs/README.md). It starts before the sixth event arrives. The quickstart below begins with all six events and uses the original statement.
+
 ## Run it
 
 If you already extracted the ZIP, run only the last line from the extracted folder.

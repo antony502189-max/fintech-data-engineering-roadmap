@@ -1,0 +1,24 @@
+name: Confusing lesson or lab step
+description: Help improve a lesson, exercise or lab instruction
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where did you get stuck?
+      description: Link to the section or give the lesson, exercise or lab ID.
+      placeholder: "SQL 07, payment p9"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which step was unclear?
+      description: Describe what you tried and the result you expected. Use synthetic data only. Leave out personal details, credentials and real payments.
+      placeholder: I expected a difference of 500 but the result was NULL.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would have helped?
+      description: Suggest a small example, a clearer instruction or a missing prerequisite.

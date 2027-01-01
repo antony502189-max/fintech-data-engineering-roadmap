@@ -5,7 +5,7 @@
 1. **Contract:** types, currency, scale, timestamps, and identity are valid.
 2. **Delivery:** expected records arrive; replay adds no second movement.
 3. **Model:** grain and joins preserve amounts; signs follow agreed rules.
-4. **Journal:** postings are complete and balanced by event/currency.
+4. **Journal.** Each event has two offsetting postings in the correct currency. Check their accounts, signs and amounts [against the source event](../roadmap/07-fintech/062-double-entry.md).
 5. **Independent reconciliation:** internal movement agrees with external confirmation for the same scope.
 
 No layer replaces another. A signed webhook need not represent a complete set. Balanced postings may contain wrong amounts. Matching total sums may hide compensating errors across individual payments.

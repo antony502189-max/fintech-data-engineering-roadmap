@@ -58,9 +58,37 @@ def daily(db):
     return [dict(row) for row in db.execute("SELECT * FROM mart_daily_cash ORDER BY event_date,currency")]
 
 def assert_balanced(db):
-    bad = db.execute("""SELECT event_id,currency FROM ledger_entries
-        GROUP BY event_id,currency HAVING sum(signed_minor) != 0 OR count(*) != 2""").fetchall()
-    missing = db.execute("""SELECT event_id FROM raw_events WHERE event_id NOT IN
-        (SELECT event_id FROM ledger_entries)""").fetchall()
-    if bad or missing:
-        raise AssertionError("Unbalanced or missing journal entries")
+    """Check each source event, including absent or misdenominated postings."""
+    bad = db.execute("""
+        SELECT r.event_id, r.currency
+        FROM raw_events r LEFT JOIN ledger_entries l ON l.event_id = r.event_id
+        GROUP BY r.event_id, r.currency
+        HAVING count(l.account) != 2 OR sum(l.signed_minor) != 0
+            OR sum(CASE WHEN l.currency = r.currency THEN 1 ELSE 0 END) != 2
+        ORDER BY r.event_id, r.currency
+        LIMIT 1
+    """).fetchone()
+    if bad:
+        raise AssertionError(f"Invalid journal for event {bad[0]} ({bad[1]})")
+
+
+def assert_journal(db):
+    """Check balance, then compare the accounts, signs and amounts to each event."""
+    assert_balanced(db)
+    # Derive the independent expectation from the event, not the posting builder.
+    # After the pair and balance check, the second amount must offset the first.
+    bad = db.execute("""
+        SELECT r.event_id, r.currency
+        FROM raw_events r
+        JOIN ledger_entries l ON l.event_id = r.event_id
+        WHERE (l.account = 'processor_receivable'
+               AND l.signed_minor != CASE WHEN r.kind = 'captured'
+                                           THEN r.amount_minor ELSE -r.amount_minor END)
+           OR l.account NOT IN ('processor_receivable',
+                                CASE WHEN r.kind = 'fee' THEN 'processing_expense'
+                                     ELSE 'merchant_payable' END)
+        ORDER BY r.event_id
+        LIMIT 1
+    """).fetchone()
+    if bad:
+        raise AssertionError(f"Posting differs from event {bad[0]} ({bad[1]})")
